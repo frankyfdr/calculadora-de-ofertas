@@ -17,7 +17,7 @@ app.post('/api/oferta', (req, res) => {
   const provincia = req.body.provincia;
   const consumo = parseFloat(req.body.consumo);
   const superficie = parseFloat(req.body.superficie);
-  const precioLuz = parseInt(req.body.precioLuz);
+  const precioLuz = parseFloat(req.body.precioLuz);
 
   const hsp = datos.hsp[provincia];
   const panel = datos.panel;
