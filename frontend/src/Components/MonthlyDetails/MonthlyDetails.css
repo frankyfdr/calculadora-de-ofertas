@@ -1,0 +1,76 @@
+.monthly-details {
+  border-top: 1px solid #e5e7eb;
+}
+
+.monthly-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 24px;
+  color: #5c068c;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.monthly-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.monthly-details summary::after {
+  content: '+';
+  font-size: 22px;
+  line-height: 1;
+}
+
+.monthly-details[open] summary::after {
+  content: '−';
+}
+
+.monthly-details summary:focus-visible {
+  outline: 3px solid #5c068c;
+  outline-offset: -3px;
+}
+
+.monthly-details-table-wrap {
+  overflow-x: auto;
+  padding: 0 24px 20px;
+}
+
+.monthly-details-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #1f2933;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.monthly-details-table th,
+.monthly-details-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.monthly-details-table thead th {
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.monthly-details-table th:first-child {
+  text-align: left;
+}
+
+@media (max-width: 480px) {
+  .monthly-details summary {
+    padding-inline: 14px;
+  }
+
+  .monthly-details-table-wrap {
+    padding-inline: 14px;
+  }
+}
