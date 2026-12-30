@@ -1,0 +1,40 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+}
+
+.contenedor {
+  width: 800px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+}
+
+form label {
+  display: block;
+  margin-top: 12px;
+}
+
+form input,
+form select {
+  width: 300px;
+  padding: 6px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #5c068c;
+  color: white;
+  border: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+td,
+th {
+  border: 1px solid #ccc;
+  padding: 4px 8px;
+}
