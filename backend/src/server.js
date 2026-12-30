@@ -33,7 +33,7 @@ app.post('/api/oferta', (req, res) => {
   let paneles = Math.round((kwpNecesarios * 1000) / panel.potencia_w);
 
   // Máximo de paneles que caben en el tejado
-  const maxPaneles = Math.floor(superficie * panel.superficie_m2);
+  const maxPaneles = Math.floor(superficie / panel.superficie_m2);
   if (paneles > maxPaneles) {
     paneles = maxPaneles;
   }
