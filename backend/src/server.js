@@ -52,7 +52,7 @@ app.post('/api/oferta', (req, res) => {
     produccionTotal += produccion;
     autoconsumoTotal += autoconsumo;
     excedentesTotal += excedentes;
-    meses.push({ mes: i + 1, produccion, consumo: consumoMes });
+    meses.push({ mes: i + 1, produccion: redondear(produccion), consumo: redondear(consumoMes) });
   }
 
   const precioInstalacion = kwp * datos.precio_eur_kwp;
@@ -62,13 +62,13 @@ app.post('/api/oferta', (req, res) => {
   res.json({
     paneles,
     kwp,
-    produccionAnual: produccionTotal,
-    autoconsumo: autoconsumoTotal,
-    excedentes: excedentesTotal,
-    cobertura: (autoconsumoTotal / consumo) * 100,
-    precio: precioInstalacion,
+    produccionAnual: redondear(produccionTotal),
+    autoconsumo: redondear(autoconsumoTotal),
+    excedentes: redondear(excedentesTotal),
+    cobertura: redondear((autoconsumoTotal / consumo) * 100),
+    precio: redondear(precioInstalacion),
     ahorroAnual: redondear(ahorro),
-    retorno,
+    retorno: redondear(retorno),
     meses,
   });
 });

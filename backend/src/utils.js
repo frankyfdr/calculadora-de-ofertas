@@ -2,7 +2,7 @@
 
 function calcularAhorro(autoconsumo, excedentes, precioLuz) {
   // Toda la energía producida se valora al precio de la luz
-  return (autoconsumo + excedentes) * precioLuz;
+  return (autoconsumo - excedentes) * precioLuz;
 }
 
 function calcularRetorno(precioInstalacion, ahorroAnual) {
