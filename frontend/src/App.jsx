@@ -1,8 +1,7 @@
-import { useState } from 'react';
-
-const PROVINCIAS = ['Málaga', 'Murcia', 'Bizkaia', 'Granada', 'Toledo', 'Girona'];
+import { useState, useEffect } from 'react';
 
 function App() {
+  const [provincias, setProvincias] = useState([]);
   const [provincia, setProvincia] = useState('Málaga');
   const [consumo, setConsumo] = useState('');
   const [superficie, setSuperficie] = useState('');
@@ -20,6 +19,15 @@ function App() {
     setResultado(data);
   };
 
+  useEffect(() => {
+    const fetchProvincias = async () => {
+      const res = await fetch('http://localhost:3001/api/provincias');
+      const data = await res.json();
+      setProvincias(data);
+    };
+    fetchProvincias();
+  }, []);
+
   return (
     <div className="contenedor">
       <h1>Calculadora de ofertas</h1>
@@ -27,7 +35,7 @@ function App() {
       <form onSubmit={calcular}>
         <label>Provincia</label>
         <select value={provincia} onChange={(e) => setProvincia(e.target.value)}>
-          {PROVINCIAS.map((p) => (
+          {provincias.map((p) => (
             <option key={p}>{p}</option>
           ))}
         </select>
