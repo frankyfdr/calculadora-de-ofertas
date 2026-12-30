@@ -1,0 +1,126 @@
+.monthly-chart {
+  padding: 22px 24px 18px;
+  border-top: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+.monthly-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.monthly-chart-header h3 {
+  margin: 0;
+  color: #1f2933;
+  font-size: 17px;
+}
+
+.monthly-legend {
+  display: flex;
+  gap: 14px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.monthly-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.monthly-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.production-key {
+  background: #5c068c;
+}
+
+.consumption-key {
+  background: #d8a6ef;
+}
+
+.chart-columns {
+  height: 260px;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(4px, 1.2vw, 12px);
+  padding-top: 12px;
+  border-bottom: 1px solid #d1d5db;
+  background-image: linear-gradient(to bottom, #eef0f2 1px, transparent 1px);
+  background-size: 100% 25%;
+}
+
+.chart-month {
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.chart-bars {
+  width: 100%;
+  height: calc(100% - 24px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+
+.chart-bar {
+  width: min(42%, 18px);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  transition: height 300ms ease;
+}
+
+.chart-bar.production {
+  background: #5c068c;
+}
+
+.chart-bar.consumption {
+  background: #d8a6ef;
+}
+
+.chart-month-label {
+  height: 24px;
+  padding-top: 7px;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .monthly-chart {
+    padding-inline: 14px;
+  }
+
+  .monthly-chart-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .chart-columns {
+    height: 220px;
+  }
+
+  .chart-bars {
+    gap: 1px;
+  }
+
+  .chart-bar {
+    width: 44%;
+  }
+
+  .chart-month-label {
+    font-size: 10px;
+  }
+}
