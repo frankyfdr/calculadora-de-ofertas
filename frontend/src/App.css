@@ -4,25 +4,67 @@ body {
 }
 
 .contenedor {
-  width: 800px;
+  box-sizing: border-box;
+  width: min(800px, calc(100% - 32px));
   margin: 40px auto;
   background: white;
   padding: 30px;
 }
 
-form label {
+form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.campo {
+  min-width: 0;
+}
+
+.campo label {
   display: block;
-  margin-top: 12px;
+  margin: 0 0 8px;
 }
 
 form input,
 form select {
-  width: 300px;
-  padding: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f2933;
+  font: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+form input::placeholder,
+form select::placeholder {
+  color: #9ca3af;
+}
+
+form input:hover,
+form select:hover {
+  border-color: #9ca3af;
+}
+
+form input:focus,
+form select:focus {
+  border-color: #5c068c;
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(92 6 140 / 15%);
+}
+
+form input:disabled,
+form select:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
 }
 
 button {
-  margin-top: 20px;
+  grid-column: 1 / -1;
   padding: 10px 20px;
   background: #5c068c;
   color: white;
@@ -37,4 +79,14 @@ td,
 th {
   border: 1px solid #ccc;
   padding: 4px 8px;
+}
+
+@media (max-width: 560px) {
+  .contenedor {
+    padding: 20px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
 }

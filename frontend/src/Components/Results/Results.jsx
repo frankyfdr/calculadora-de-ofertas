@@ -1,5 +1,7 @@
 import './Results.css';
 import MonthlyChart from '../MonthlyChart/MonthlyChart.jsx';
+import EnergyBreakdown from '../EnergyBreakdown/EnergyBreakdown.jsx';
+import MonthlyDetails from '../MonthlyDetails/MonthlyDetails.jsx';
 
 const numberFormatter = new Intl.NumberFormat('es-ES', {
   maximumFractionDigits: 2,
@@ -47,7 +49,9 @@ function Results({ data }) {
         <ResultItem label="Retorno" value={formatNumber(data.retorno)} unit=" años" />
       </div>
 
+      <EnergyBreakdown autoconsumo={data.autoconsumo} excedentes={data.excedentes} />
       <MonthlyChart months={data.meses} />
+      <MonthlyDetails months={data.meses} />
     </section>
   );
 }
