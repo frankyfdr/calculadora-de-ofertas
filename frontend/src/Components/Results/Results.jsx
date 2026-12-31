@@ -68,7 +68,7 @@ function Results({ data }) {
     <div className="results-container">
       <section className="results-card" aria-live="polite" ref={resultsRef}>
         <header className="results-header">
-          <h4>Valores estimado</h4>
+          <h4>Valor estimado</h4>
           <span>Ahorrarías al año </span>
           <h2>
             <strong>{formatNumber(data.ahorroAnual)} €</strong>
@@ -97,7 +97,11 @@ function Results({ data }) {
           {generatingPdf ? 'Generando PDF…' : 'Descargar en PDF'}
         </button>
       </div>
-      {pdfError && <p className="pdf-error" role="alert">{pdfError}</p>}
+      {pdfError && (
+        <p className="pdf-error" role="alert">
+          {pdfError}
+        </p>
+      )}
     </div>
   );
 }
