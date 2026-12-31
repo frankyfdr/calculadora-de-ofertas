@@ -12,6 +12,10 @@ function App() {
 
   const calcular = async (e) => {
     e.preventDefault();
+    if (!provincia || !consumo || !superficie || !precioLuz) {
+      alert('Por favor, completa todos los campos antes de calcular.');
+      return;
+    }
     const res = await fetch('http://localhost:3001/api/oferta', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -37,11 +41,7 @@ function App() {
       <form onSubmit={calcular}>
         <div className="campo">
           <label htmlFor="provincia">Provincia</label>
-          <select
-            id="provincia"
-            value={provincia}
-            onChange={(e) => setProvincia(e.target.value)}
-          >
+          <select id="provincia" value={provincia} onChange={(e) => setProvincia(e.target.value)}>
             {provincias.map((p) => (
               <option key={p}>{p}</option>
             ))}
