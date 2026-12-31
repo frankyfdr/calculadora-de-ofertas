@@ -14,7 +14,15 @@
   display: grid;
   gap: 10px;
 }
-
+.results-header h4 {
+  margin: 0;
+  color: #5c068c;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
 .results-header > span {
   margin-bottom: 4px;
   color: #6b7280;

@@ -30,6 +30,7 @@ function Results({ data }) {
   return (
     <section className="results-card" aria-live="polite">
       <header className="results-header">
+        <h4>Valores estimado</h4>
         <span>Ahorrarías al año </span>
         <h2>
           <strong>{formatNumber(data.ahorroAnual)} €</strong>
