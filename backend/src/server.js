@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const datos = require('./data/datos.json');
 const { calcularAhorro, calcularRetorno, redondear } = require('./utils');
-
+const IVA = 0.21; // 21% IVA
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -49,6 +49,7 @@ app.post('/api/oferta', (req, res) => {
     const consumoMes = consumo * datos.perfil_consumo[i];
     const autoconsumo = Math.min(produccion, consumoMes);
     const excedentes = produccion - autoconsumo;
+    const valorFatura = (consumoMes - autoconsumo) * precioLuz;
     produccionTotal += produccion;
     autoconsumoTotal += autoconsumo;
     excedentesTotal += excedentes;
@@ -56,7 +57,7 @@ app.post('/api/oferta', (req, res) => {
       mes: i + 1,
       produccion: redondear(produccion),
       consumo: redondear(consumoMes),
-      precio: redondear(consumoMes - produccion * precioLuz),
+      valorFatura: redondear(valorFatura),
     });
   }
 
@@ -72,6 +73,7 @@ app.post('/api/oferta', (req, res) => {
     excedentes: redondear(excedentesTotal),
     cobertura: redondear((autoconsumoTotal / consumo) * 100),
     precio: redondear(precioInstalacion),
+    precioConIva: redondear(precioInstalacion * (1 + IVA)),
     ahorroAnual: redondear(ahorro),
     retorno: redondear(retorno),
     meses,

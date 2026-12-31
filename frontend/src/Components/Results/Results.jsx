@@ -44,7 +44,7 @@ function Results({ data }) {
         <ResultItem label="Autoconsumo" value={formatNumber(data.autoconsumo)} unit=" kWh" />
         <ResultItem label="Excedentes" value={formatNumber(data.excedentes)} unit=" kWh" />
         <ResultItem label="Cobertura" value={formatNumber(data.cobertura)} unit=" %" />
-        <ResultItem label="Precio" value={formatNumber(data.precio)} unit=" €" />
+        <ResultItem label="Precio (iva incluido)" value={formatNumber(data.precioConIva)} unit=" €" />
         <ResultItem label="Ahorro anual" value={formatNumber(data.ahorroAnual)} unit=" €" />
         <ResultItem label="Retorno" value={formatNumber(data.retorno)} unit=" años" />
       </div>
