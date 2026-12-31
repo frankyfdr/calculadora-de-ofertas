@@ -52,7 +52,12 @@ app.post('/api/oferta', (req, res) => {
     produccionTotal += produccion;
     autoconsumoTotal += autoconsumo;
     excedentesTotal += excedentes;
-    meses.push({ mes: i + 1, produccion: redondear(produccion), consumo: redondear(consumoMes) });
+    meses.push({
+      mes: i + 1,
+      produccion: redondear(produccion),
+      consumo: redondear(consumoMes),
+      precio: redondear(consumoMes - produccion * precioLuz),
+    });
   }
 
   const precioInstalacion = kwp * datos.precio_eur_kwp;

@@ -24,6 +24,7 @@ function MonthlyDetails({ months = [] }) {
               <th scope="col">Mes</th>
               <th scope="col">Producción (kWh)</th>
               <th scope="col">Consumo (kWh)</th>
+              <th scope="col">Precio (€)</th>
             </tr>
           </thead>
           <tbody>
@@ -32,6 +33,7 @@ function MonthlyDetails({ months = [] }) {
                 <th scope="row">{formatMonth(month.mes)}</th>
                 <td>{numberFormatter.format(Number(month.produccion) || 0)}</td>
                 <td>{numberFormatter.format(Number(month.consumo) || 0)}</td>
+                <td>{numberFormatter.format(Number(month.precio) || 0)}</td>
               </tr>
             ))}
           </tbody>
