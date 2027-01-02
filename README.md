@@ -2,6 +2,12 @@
 
 Calcula cuántos paneles necesita un cliente y cuánto se ahorrará.
 
+#### Antes
+<img width="687" height="915" alt="Screenshot 2027-01-02 at 12 23 25" src="https://github.com/user-attachments/assets/4918ea03-7cbb-461f-8f37-a7992d50fba8" />
+
+#### Despues
+<img width="758" height="863" alt="Screenshot 2027-01-02 at 12 20 05" src="https://github.com/user-attachments/assets/d34057c9-15f2-4e5d-a158-72966445ef1d" />
+
 ## Arrancar
 
 Backend:
